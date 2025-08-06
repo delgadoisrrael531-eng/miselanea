@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/productosLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_gradient">
+
+    <!-- BARRA SUPERIOR -->
+    <LinearLayout
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#f57f17"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:orientation="horizontal"
+        android:layout_alignParentTop="true">
+
+        <TextView
+            android:id="@+id/tv_titulo_toolbar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Productos Mocarca"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+    <!-- CONTENEDOR DE PRODUCTOS -->
+    <ScrollView
+        android:id="@+id/scroll_productos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_below="@id/toolbar"
+        android:layout_above="@id/bottom_icon_bar"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:id="@+id/layout_productos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Card de un producto con imagen y botón "Agregar al carrito" -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                card_view:cardCornerRadius="12dp"
+                card_view:cardElevation="4dp"
+                android:layout_marginBottom="16dp"
+                android:background="@android:color/white"
+                android:padding="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <!-- Imagen del producto -->
+                    <ImageView
+                        android:id="@+id/img_producto"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:src="@drawable/arroz_pieza"
+                    android:scaleType="centerCrop"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/product_image_background" />
+
+                    <!-- Info del producto y botón -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_nombre_producto"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Café Orgánico Premium"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:textColor="#212121" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Código: 123456"
+                            android:textSize="13sp"
+                            android:textColor="#666666" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sección: Gourmet"
+                            android:textSize="13sp"
+                            android:textColor="#666666" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Existencia: 25 unidades"
+                            android:textSize="13sp"
+                            android:textColor="#666666" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gramaje: 250g"
+                            android:textSize="13sp"
+                            android:textColor="#666666" />
+
+                        <TextView
+                            android:id="@+id/tv_precio_producto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Precio: $89.00 MXN"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="#4CAF50"
+                            android:layout_marginTop="4dp" />
+
+                        <!-- Botón para agregar al carrito -->
+                        <Button
+                            android:id="@+id/btn_agregar_carrito"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Agregar al carrito"
+                            android:textSize="13sp"
+                            android:layout_marginTop="8dp"
+                            android:backgroundTint="#FF9800"
+                            android:textColor="#FFFFFF" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Puedes duplicar el CardView anterior para más productos -->
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Barra inferior con iconos -->
+    <LinearLayout
+        android:id="@+id/bottom_icon_bar"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_alignParentBottom="true"
+        android:background="#F6F5F6"
+        android:elevation="12dp"
+        android:weightSum="4">
+
+        <!-- Icono 1: Ver productos -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btn_ver_productos"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/inicioUsu"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Ver Productos"
+                android:scaleType="centerInside"
+                android:padding="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Productos"
+                android:textColor="#050505"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Icono 2: Agregar categoría -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btn_agregar_categoria"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/comentario"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Agregar Categoría"
+                android:scaleType="centerInside"
+                android:padding="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="comentarios"
+                android:textColor="#040404"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Icono 3: Agregar talla -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btn_agregar_producto"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/verCarrito"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Agregar Talla"
+                android:scaleType="centerInside"
+                android:padding="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ver carrito"
+                android:textColor="#000000"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Icono 4: Ver usuarios -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btn_ver_usuarios"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/usuario"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Ver Usuarios"
+                android:scaleType="centerInside"
+                android:padding="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Perfil"
+                android:textColor="#040404"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>
+
